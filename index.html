@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammaire TOEIC — Les 7 points clés</title>
+<style>
+  :root{
+    --navy:#0f2942;
+    --blue:#1e5fa8;
+    --blue-light:#e8f1fb;
+    --accent:#2e9e6b;
+    --red:#c0392b;
+    --gray:#5a6b7a;
+    --bg:#f4f7fa;
+    --card:#ffffff;
+    --border:#dde5ed;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:#1c2b3a;
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy),var(--blue));
+    color:#fff;
+    padding:32px 20px 24px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.7rem;
+  }
+  header p{
+    margin:0;
+    opacity:.85;
+    font-size:.95rem;
+  }
+  nav.tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:50;
+    padding:10px;
+    flex-wrap:wrap;
+  }
+  nav.tabs button{
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--navy);
+    padding:9px 18px;
+    border-radius:20px;
+    font-size:.9rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.15s;
+  }
+  nav.tabs button.active{
+    background:var(--blue);
+    color:#fff;
+    border-color:var(--blue);
+  }
+  nav.tabs button:hover:not(.active){
+    background:var(--blue-light);
+  }
+  main{
+    max-width:860px;
+    margin:0 auto;
+    padding:24px 16px 60px;
+  }
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* --- Cours --- */
+  .lesson-section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:16px;
+    overflow:hidden;
+  }
+  .lesson-section > .lhead{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 18px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .lhead .num{
+    flex:0 0 auto;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:var(--blue);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-size:.9rem;
+  }
+  .lhead h2{
+    margin:0;
+    font-size:1.05rem;
+    color:var(--navy);
+    flex:1;
+  }
+  .lhead .chev{
+    transition:transform .2s;
+    color:var(--gray);
+    font-size:.85rem;
+  }
+  .lesson-section.open .lhead .chev{transform:rotate(90deg);}
+  .lbody{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    padding:0 18px;
+  }
+  .lesson-section.open .lbody{
+    max-height:none;
+    padding:0 18px 18px;
+  }
+  .lbody h3{
+    font-size:.92rem;
+    color:var(--blue);
+    margin:14px 0 6px;
+  }
+  .lbody p{margin:6px 0;font-size:.93rem;}
+  table.gram{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 14px;
+    font-size:.85rem;
+  }
+  table.gram th, table.gram td{
+    border:1px solid var(--border);
+    padding:7px 9px;
+    text-align:left;
+  }
+  table.gram th{
+    background:var(--blue-light);
+    color:var(--navy);
+  }
+  .ex{
+    background:var(--blue-light);
+    border-left:3px solid var(--blue);
+    padding:8px 12px;
+    margin:6px 0;
+    font-size:.88rem;
+    border-radius:0 6px 6px 0;
+  }
+  .ex b{color:var(--navy);}
+  .note{
+    background:#fff6e6;
+    border-left:3px solid #e0a300;
+    padding:8px 12px;
+    font-size:.85rem;
+    border-radius:0 6px 6px 0;
+    margin:8px 0;
+  }
+  .key{
+    display:inline-block;
+    background:var(--navy);
+    color:#fff;
+    padding:2px 8px;
+    border-radius:5px;
+    font-size:.78rem;
+    font-weight:600;
+    margin:2px 4px 2px 0;
+  }
+
+  /* --- Mini-quiz (vérifie ta compréhension, dans la leçon) --- */
+  .mini-quiz-box{
+    margin-top:16px;
+    border-top:1px dashed var(--border);
+    padding-top:14px;
+  }
+  .mini-quiz-box h4{
+    font-size:.85rem;
+    color:var(--navy);
+    margin:0 0 10px;
+  }
+  .mini-q{
+    margin-bottom:14px;
+    font-size:.85rem;
+  }
+  .mini-q .mq-text{
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--navy);
+  }
+  .mopts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .mopt{
+    border:1px solid var(--border);
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:.82rem;
+    transition:.15s;
+  }
+  .mopt:hover{background:var(--blue-light);}
+  .mopt.correct{background:#e7f7ee;border-color:var(--accent);}
+  .mopt.incorrect{background:#fdecea;border-color:var(--red);}
+  .mopt.disabled{cursor:default;}
+  .mexplain{
+    display:none;
+    margin-top:6px;
+    font-size:.8rem;
+    color:var(--gray);
+    background:#f1f5f9;
+    padding:6px 10px;
+    border-radius:6px;
+  }
+  .mexplain.show{display:block;}
+
+  /* --- Verbes irréguliers --- */
+  #irregular-search{
+    width:100%;
+    padding:10px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:.9rem;
+    margin:6px 0 12px;
+    box-sizing:border-box;
+  }
+  #irregular-search:focus{
+    outline:none;
+    border-color:var(--blue);
+  }
+  .irregular-scroll{
+    max-height:440px;
+    overflow-y:auto;
+    border:1px solid var(--border);
+    border-radius:8px;
+  }
+  .irregular-scroll table.gram{margin:0;}
+  .irregular-scroll thead th{
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  #irregular-count{
+    font-size:.78rem;
+    color:var(--gray);
+    margin:0 0 8px;
+  }
+
+  /* --- Quiz --- */
+  #quiz-intro{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    margin-bottom:18px;
+  }
+  #quiz-intro button{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:12px 26px;
+    border-radius:24px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .mode-select{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .mode-btn{
+    border:2px solid var(--border);
+    background:#fff;
+    padding:14px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    text-align:left;
+    max-width:260px;
+    flex:1 1 220px;
+    transition:.15s;
+  }
+  .mode-btn:hover{
+    border-color:var(--blue);
+    background:var(--blue-light);
+  }
+  .mode-btn h4{
+    margin:0 0 4px;
+    color:var(--navy);
+    font-size:.92rem;
+  }
+  .mode-btn p{
+    margin:0;
+    font-size:.78rem;
+    color:var(--gray);
+  }
+  .timer{
+    text-align:center;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .timer.low{color:var(--red);}
+  .progress-wrap{
+    background:#e2e9f0;
+    border-radius:8px;
+    height:8px;
+    overflow:hidden;
+    margin:10px 0 22px;
+    position:sticky;
+    top:56px;
+    z-index:40;
+  }
+  .progress-bar{
+    height:100%;
+    background:var(--accent);
+    width:0%;
+    transition:width .3s;
+  }
+  .score-pill{
+    text-align:center;
+    font-size:.9rem;
+    color:var(--gray);
+    margin-bottom:14px;
+  }
+  .question{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:14px;
+  }
+  .question .qnum{
+    font-size:.78rem;
+    font-weight:700;
+    color:var(--blue);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  .question .qtext{
+    font-size:1rem;
+    margin:6px 0 14px;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid var(--border);
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:.9rem;
+    transition:.15s;
+  }
+  .opt:hover{background:var(--blue-light);}
+  .opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .opt .letter{
+    flex:0 0 auto;
+    width:24px;height:24px;
+    border-radius:50%;
+    border:1px solid var(--gray);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.78rem;
+    font-weight:700;
+    color:var(--gray);
+  }
+  .opt.correct{
+    background:#e7f7ee;
+    border-color:var(--accent);
+  }
+  .opt.correct .letter{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .opt.incorrect{
+    background:#fdecea;
+    border-color:var(--red);
+  }
+  .opt.incorrect .letter{background:var(--red);border-color:var(--red);color:#fff;}
+  .opt.selected{
+    border-color:var(--blue);
+    background:var(--blue-light);
+  }
+  .opt.selected .letter{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .opt.disabled{cursor:default;}
+  .explain{
+    display:none;
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:.85rem;
+    background:#f1f5f9;
+    border-left:3px solid var(--blue);
+  }
+  .explain.show{display:block;}
+  #quiz-result{
+    display:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px 20px;
+    text-align:center;
+  }
+  #quiz-result h2{color:var(--navy);margin-top:0;}
+  #quiz-result .bigscore{
+    font-size:2.6rem;
+    font-weight:800;
+    color:var(--blue);
+    margin:8px 0;
+  }
+  #quiz-result button{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:20px;
+    font-size:.9rem;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  #submit-wrap{
+    text-align:center;
+    margin-top:18px;
+  }
+  #submit-btn{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:12px 30px;
+    border-radius:24px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  #submit-btn:disabled{
+    background:#aab6c1;
+    cursor:not-allowed;
+  }
+  footer{
+    text-align:center;
+    color:var(--gray);
+    font-size:.78rem;
+    padding:20px;
+  }
+
+  /* --- Tables larges : scroll horizontal sur petit écran --- */
+  .table-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin:8px 0 14px;
+    border-radius:8px;
+  }
+  .table-scroll table.gram{margin:0;}
+  table.gram.wide-table{min-width:560px;}
+
+  /* --- Flashcards verbes irréguliers --- */
+  #flash-launch{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:11px 20px;
+    border-radius:20px;
+    font-size:.88rem;
+    font-weight:700;
+    cursor:pointer;
+    margin:4px 0 16px;
+  }
+  #flashcard-wrap{
+    display:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-top:6px;
+  }
+  .flash-progress{
+    text-align:center;
+    font-size:.78rem;
+    color:var(--gray);
+    margin-bottom:10px;
+  }
+  .flash-card{
+    background:var(--blue-light);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:30px 20px;
+    text-align:center;
+    min-height:130px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .flash-base{
+    font-size:1.6rem;
+    font-weight:800;
+    color:var(--navy);
+  }
+  .flash-answer{
+    display:none;
+    font-size:1rem;
+    color:var(--blue);
+  }
+  .flash-answer.show{display:block;}
+  .flash-answer .p{font-weight:700;}
+  .flash-fr{
+    display:none;
+    font-size:.82rem;
+    color:var(--gray);
+  }
+  .flash-fr.show{display:block;}
+  .flash-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .flash-actions button{
+    border:none;
+    padding:11px 18px;
+    border-radius:20px;
+    font-size:.85rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  #flash-reveal-btn{background:var(--blue);color:#fff;}
+  #flash-know-btn{background:var(--accent);color:#fff;display:none;}
+  #flash-dontknow-btn{background:var(--red);color:#fff;display:none;}
+  #flashcard-result{
+    display:none;
+    text-align:center;
+  }
+  #flashcard-result .bigscore{
+    font-size:2.2rem;
+    font-weight:800;
+    color:var(--blue);
+    margin:8px 0;
+  }
+  #flash-review-list{
+    text-align:left;
+    font-size:.85rem;
+    margin:14px 0;
+    padding:12px 14px;
+    background:#fff6e6;
+    border-left:3px solid #e0a300;
+    border-radius:0 8px 8px 0;
+    display:none;
+  }
+
+  /* --- Jeu de mémoire (paires) --- */
+  #memory-launch{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:11px 20px;
+    border-radius:20px;
+    font-size:.88rem;
+    font-weight:700;
+    cursor:pointer;
+    margin:4px 0 12px;
+  }
+  .memory-status{
+    text-align:center;
+    font-size:.85rem;
+    color:var(--gray);
+    margin-bottom:10px;
+  }
+  .memory-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .memory-card{
+    aspect-ratio:1 / 1;
+    background:var(--navy);
+    color:#fff;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:.78rem;
+    font-weight:700;
+    cursor:pointer;
+    padding:4px;
+    user-select:none;
+    transition:.15s;
+  }
+  .memory-card.flipped{
+    background:var(--blue-light);
+    color:var(--navy);
+    border:1px solid var(--blue);
+  }
+  .memory-card.matched{
+    background:#e7f7ee;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    cursor:default;
+  }
+  #memory-complete{
+    text-align:center;
+    font-weight:700;
+    color:var(--accent);
+    font-size:.9rem;
+    margin:8px 0 4px;
+  }
+
+  /* --- Fiche mémo --- */
+  #memo-refresh{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:11px 20px;
+    border-radius:20px;
+    font-size:.88rem;
+    font-weight:700;
+    cursor:pointer;
+    margin:4px 0 12px;
+  }
+  .memo-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:6px 14px;
+  }
+  .memo-item{
+    font-size:.82rem;
+    padding:6px 10px;
+    background:var(--blue-light);
+    border-radius:6px;
+    border-left:3px solid var(--blue);
+  }
+  .memo-item b{color:var(--navy);}
+  .memo-item .arrow{color:var(--gray);margin:0 3px;}
+
+  /* --- Responsive : téléphone --- */
+  @media (max-width:600px){
+    header{padding:22px 14px 18px;}
+    header h1{font-size:1.3rem;}
+    header p{font-size:.85rem;}
+    nav.tabs{gap:6px;padding:8px;}
+    nav.tabs button{padding:8px 12px;font-size:.8rem;}
+    main{padding:16px 10px 40px;}
+    .lhead{padding:13px 14px;}
+    .lhead h2{font-size:.95rem;}
+    .lbody, .lesson-section.open .lbody{padding-left:14px;padding-right:14px;}
+    table.gram{font-size:.78rem;}
+    table.gram th, table.gram td{padding:5px 6px;}
+    .question{padding:14px 14px;}
+    .progress-wrap{position:static;top:auto;margin:10px 0 16px;}
+    .mode-select{flex-direction:column;}
+    .mode-btn{max-width:100%;}
+    #quiz-intro{padding:16px;}
+    .bigscore, #quiz-result .bigscore{font-size:2.1rem;}
+    .flash-base{font-size:1.3rem;}
+    .flash-card{padding:22px 14px;min-height:110px;}
+    .memory-grid{grid-template-columns:repeat(3, 1fr);gap:6px;}
+    .memory-card{font-size:.7rem;padding:2px;}
+    .memo-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grammaire TOEIC — Les 7 points à connaître</h1>
+  <p>Leçon + quiz de 21 questions + verbes irréguliers</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="view-lesson">📘 Leçon</button>
+  <button class="tab-btn" data-target="view-quiz">📝 Quiz (21 questions)</button>
+</nav>
+
+<main>
+
+  <!-- ============ LEÇON ============ -->
+  <section id="view-lesson" class="view active">
+
+    <div class="lesson-section open">
+      <div class="lhead"><div class="num">1</div><h2>La structure des phrases</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>Avant même de comprendre le sens d'une phrase, connaître sa structure permet souvent de répondre correctement — même sans tout comprendre.</p>
+
+        <h3>Phrase affirmative</h3>
+        <p><span class="key">Sujet + Verbe + Complément</span> ou <span class="key">Sujet + Auxiliaire + Verbe + Complément</span></p>
+        <div class="ex"><b>She likes tennis.</b> (S+V+C) — <b>She will go with you.</b> (S+Aux+V+C)</div>
+
+        <h3>Phrase négative</h3>
+        <p><span class="key">Sujet + Auxiliaire + NOT + Verbe</span></p>
+        <div class="ex"><b>I did not like it.</b> — <b>We would not agree.</b></div>
+        <div class="note">Impossible de dire <i>"I like not"</i> ou <i>"He likes not"</i> : il faut toujours un auxiliaire avant "not".</div>
+
+        <h3>Phrase interrogative</h3>
+        <p><span class="key">Auxiliaire + Sujet + Verbe</span></p>
+        <div class="ex"><b>Do you like cookies?</b> — <b>Did you like it?</b> — <b>Will you like it?</b></div>
+        <div class="note">Une question en anglais commence toujours par un auxiliaire. "You like cookies?" n'est pas une vraie question TOEIC.</div>
+        <div class="mini-quiz-box" id="mini-structure"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">2</div><h2>Les 12 temps de conjugaison</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>L'anglais compte 12 temps, répartis en 4 familles. Bien les distinguer évite les contresens dans les textes (emails, articles) du TOEIC.</p>
+
+        <h3>Temps simples</h3>
+        <table class="gram">
+          <tr><th>Temps</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Présent simple</td><td>Sujet + Verbe</td><td>I play the piano every day.</td></tr>
+          <tr><td>Passé simple</td><td>Sujet + Verbe-ed</td><td>I played the piano yesterday.</td></tr>
+          <tr><td>Futur simple</td><td>Sujet + will + Verbe</td><td>I will play the piano tomorrow.</td></tr>
+        </table>
+
+        <h3>Temps progressifs (be + V-ing)</h3>
+        <table class="gram">
+          <tr><th>Temps</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Présent progressif</td><td>am/is/are + V-ing</td><td>I am playing tennis right now.</td></tr>
+          <tr><td>Passé progressif</td><td>was/were + V-ing</td><td>I was reading when you called.</td></tr>
+          <tr><td>Futur progressif</td><td>will be + V-ing</td><td>I will be reading tonight.</td></tr>
+        </table>
+        <div class="note">La forme progressive utilise toujours <b>be</b> + verbe en <b>-ing</b>. Jamais "I reading" ni "I would reading".</div>
+
+        <h3>Temps perfect (have/has/had + participe passé)</h3>
+        <table class="gram">
+          <tr><th>Temps</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Présent perfect</td><td>have/has + V3</td><td>I have read one hundred books.</td></tr>
+          <tr><td>Passé perfect</td><td>had + V3</td><td>I had read the book by the time I turned 15.</td></tr>
+          <tr><td>Futur perfect</td><td>will have + V3</td><td>I will have read this book by the end of the day.</td></tr>
+        </table>
+
+        <h3>Temps perfect progressifs (have/has/had been + V-ing)</h3>
+        <table class="gram">
+          <tr><th>Temps</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Présent perfect progressif</td><td>have/has been + V-ing</td><td>He has been reading for three hours.</td></tr>
+          <tr><td>Passé perfect progressif</td><td>had been + V-ing</td><td>We had been waiting for three hours.</td></tr>
+          <tr><td>Futur perfect progressif</td><td>will have been + V-ing</td><td>I will have been reading for two hours.</td></tr>
+        </table>
+        <div class="mini-quiz-box" id="mini-temps"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">3</div><h2>Les pronoms</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>Les pronoms se ressemblent souvent — beaucoup d'erreurs viennent de la confusion entre les catégories.</p>
+        <div class="table-scroll">
+        <table class="gram wide-table">
+          <tr><th></th><th>Sujet</th><th>Complément</th><th>Adj. possessif</th><th>Pronom possessif</th><th>Réfléchi</th></tr>
+          <tr><td>je</td><td>I</td><td>me</td><td>my</td><td>mine</td><td>myself</td></tr>
+          <tr><td>tu</td><td>you</td><td>you</td><td>your</td><td>yours</td><td>yourself</td></tr>
+          <tr><td>il</td><td>he</td><td>him</td><td>his</td><td>his</td><td>himself</td></tr>
+          <tr><td>elle</td><td>she</td><td>her</td><td>her</td><td>hers</td><td>herself</td></tr>
+          <tr><td>nous</td><td>we</td><td>us</td><td>our</td><td>ours</td><td>ourselves</td></tr>
+          <tr><td>ils/elles</td><td>they</td><td>them</td><td>their</td><td>theirs</td><td>themselves</td></tr>
+        </table>
+        </div>
+        <div class="ex"><b>When I wear make-up, I have trouble recognizing myself.</b> (pronom réfléchi : moi-même)</div>
+        <div class="ex"><b>Mr. Brown cannot attend today's meeting because he is preparing for meetings.</b> (avant un verbe, il faut un sujet)</div>
+        <div class="note">Le pluriel des pronoms réfléchis se termine en <b>-selves</b> (ourselves, themselves), le singulier en <b>-self</b> (myself, herself).</div>
+        <div class="mini-quiz-box" id="mini-pronoms"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">4</div><h2>Comparatifs et superlatifs</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <h3>Comparatif de supériorité</h3>
+        <table class="gram">
+          <tr><th>Type d'adjectif</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Court (1 syllabe)</td><td>adjectif + <b>-er</b> + than</td><td>Winter is colder than summer.</td></tr>
+          <tr><td>Long (2+ syllabes)</td><td><b>more</b> + adjectif + than</td><td>This car is more expensive than mine.</td></tr>
+        </table>
+        <div class="note">Sans "than", ce n'est pas un comparatif ! "Winter is colder" seul ne suffit pas.</div>
+
+        <h3>Superlatif</h3>
+        <table class="gram">
+          <tr><th>Type d'adjectif</th><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Court</td><td><b>the</b> + adjectif + <b>-est</b></td><td>Winter is the coldest season.</td></tr>
+          <tr><td>Long</td><td><b>the most</b> + adjectif</td><td>This is the most expensive car.</td></tr>
+        </table>
+        <div class="note">Adjectif de 2 syllabes finissant en -y (ex. easy) → comparatif/superlatif comme un adjectif court : easier, the easiest.</div>
+        <div class="ex">Attention aux familles de mots : <b>Sales have steadily improved</b> — on cherche ici un <b>adverbe</b> (terminaison -ly), pas un adjectif.</div>
+        <div class="mini-quiz-box" id="mini-comparatifs"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">5</div><h2>Les modaux</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <table class="gram">
+          <tr><th>Modal</th><th>Usage</th><th>Exemple</th></tr>
+          <tr><td>can / could</td><td>capacité, possibilité (could = passé/conditionnel)</td><td>I can swim. / I could swim as a child.</td></tr>
+          <tr><td>must</td><td>obligation</td><td>You must finish your homework.</td></tr>
+          <tr><td>will</td><td>futur, prédiction</td><td>It will rain tomorrow.</td></tr>
+          <tr><td>shall</td><td>futur / proposition</td><td>Shall we dance?</td></tr>
+          <tr><td>would</td><td>requête, offre, conditionnel</td><td>Would you like to come with me?</td></tr>
+          <tr><td>should</td><td>suggestion, recommandation</td><td>You should stop smoking.</td></tr>
+          <tr><td>ought to</td><td>recommandation formelle (proche de "should")</td><td>You ought to see a doctor.</td></tr>
+          <tr><td>might</td><td>probabilité faible</td><td>It might rain tonight.</td></tr>
+          <tr><td>may</td><td>probabilité plus forte, permission</td><td>May I help you?</td></tr>
+        </table>
+        <div class="mini-quiz-box" id="mini-modaux"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">6</div><h2>Les mots de liaison</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>Fréquents dans la partie 5 du TOEIC (phrase à trou). Il faut connaître leur sens <b>et</b> ce qui les suit (nom ou phrase complète).</p>
+        <table class="gram">
+          <tr><th>Fonction</th><th>Mots</th></tr>
+          <tr><td>Cause</td><td>because (+ phrase) / because of, due to (+ nom)</td></tr>
+          <tr><td>Conséquence</td><td>as a result, so, therefore, which is why</td></tr>
+          <tr><td>Contraste</td><td>but, although, in spite of / despite (+ nom), however, yet</td></tr>
+          <tr><td>Addition</td><td>and, also, in addition, moreover, besides, furthermore</td></tr>
+          <tr><td>Séquence</td><td>first, second, then, finally</td></tr>
+          <tr><td>Comparaison</td><td>similarly, likewise, whereas</td></tr>
+          <tr><td>Résumé/conclusion</td><td>in short, in brief, in summary, in a nutshell, to conclude</td></tr>
+        </table>
+        <div class="ex"><b>Via the development of performing techniques...</b> — "via" (par le biais de) est suivi d'un groupe nominal, pas d'une phrase.</div>
+        <div class="mini-quiz-box" id="mini-liaison"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">7</div><h2>Les phrasal verbs</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>Une préposition change complètement le sens d'un verbe. Il existe ~1000 phrasal verbs en anglais — apprenez-en le plus possible, avec leurs nuances.</p>
+        <table class="gram">
+          <tr><th>Verbe</th><th>Sens</th></tr>
+          <tr><td>go through</td><td>traverser, passer par</td></tr>
+          <tr><td>go away</td><td>partir, s'en aller</td></tr>
+          <tr><td>go over</td><td>finir avec, en finir avec</td></tr>
+          <tr><td>go on</td><td>continuer</td></tr>
+          <tr><td>look at</td><td>regarder quelque chose</td></tr>
+          <tr><td>look for</td><td>chercher quelque chose</td></tr>
+          <tr><td>look after</td><td>surveiller, s'occuper de</td></tr>
+          <tr><td>come back</td><td>revenir</td></tr>
+          <tr><td>come for</td><td>se porter volontaire pour</td></tr>
+          <tr><td>come up</td><td>proposer une idée</td></tr>
+          <tr><td>run out</td><td>courir (sens propre)</td></tr>
+          <tr><td>run away</td><td>s'enfuir</td></tr>
+          <tr><td>run for</td><td>se présenter à une élection</td></tr>
+          <tr><td>run into</td><td>tomber sur quelqu'un par hasard</td></tr>
+          <tr><td>move forward on</td><td>avancer sur (un dossier, projet)</td></tr>
+          <tr><td>look forward to + V-ing</td><td>avoir hâte de</td></tr>
+        </table>
+        <div class="ex"><b>I am looking forward to meeting you.</b> — après "look forward to", toujours un verbe en <b>-ing</b>.</div>
+        <div class="mini-quiz-box" id="mini-phrasal"></div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lhead"><div class="num">8</div><h2>Les verbes irréguliers</h2><div class="chev">▶</div></div>
+      <div class="lbody">
+        <p>Liste de référence des verbes irréguliers les plus courants en anglais. Contrairement aux verbes réguliers (-ed), leur prétérit et leur participe passé se forment de façon irrégulière — il faut les mémoriser un par un. Utilise le champ de recherche pour filtrer la liste.</p>
+        <input type="text" id="irregular-search" placeholder="Rechercher un verbe (base, prétérit, participe passé ou traduction)...">
+        <p id="irregular-count"></p>
+        <div class="irregular-scroll">
+          <table class="gram" id="irregular-table">
+            <thead><tr><th>Base</th><th>Prétérit</th><th>Participe passé</th><th>Traduction</th></tr></thead>
+            <tbody id="irregular-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:20px;">S'entraîner avec des flashcards</h3>
+        <p>Le verbe s'affiche seul : essaie de te rappeler son prétérit et son participe passé avant de révéler la réponse, puis indique si tu savais ou non. Un récapitulatif des verbes à revoir s'affiche à la fin.</p>
+        <button id="flash-launch">🎴 Lancer une session (15 verbes)</button>
+
+        <div id="flashcard-wrap">
+          <div class="flash-progress" id="flash-progress"></div>
+          <div class="flash-card">
+            <div class="flash-base" id="flash-base"></div>
+            <div class="flash-answer" id="flash-answer"></div>
+            <div class="flash-fr" id="flash-fr"></div>
+          </div>
+          <div class="flash-actions">
+            <button id="flash-reveal-btn">Révéler la réponse</button>
+            <button id="flash-know-btn">✅ Je savais</button>
+            <button id="flash-dontknow-btn">❌ À revoir</button>
+          </div>
+        </div>
+
+        <div id="flashcard-result">
+          <h3 style="margin-top:0;color:var(--navy);">Session terminée</h3>
+          <div class="bigscore" id="flash-final-score">0 / 15</div>
+          <div id="flash-review-list"></div>
+          <button id="flash-restart-btn" style="background:var(--navy);color:#fff;border:none;padding:11px 20px;border-radius:20px;font-size:.88rem;font-weight:700;cursor:pointer;">Nouvelle session</button>
+        </div>
+
+        <h3 style="margin-top:26px;">Jeu de mémoire (paires)</h3>
+        <p>Retourne deux cartes pour associer chaque verbe de base à son prétérit/participe passé. Une nouvelle sélection de verbes est tirée à chaque partie.</p>
+        <button id="memory-launch">🃏 Nouvelle partie (8 paires)</button>
+        <div class="memory-status" id="memory-status"></div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div id="memory-complete"></div>
+
+        <h3 style="margin-top:26px;">Fiche mémo (sélection aléatoire)</h3>
+        <p>Une sélection condensée à consulter ou imprimer, pratique pour une révision rapide. Régénère une nouvelle sélection à tout moment.</p>
+        <button id="memo-refresh">🔄 Nouvelle sélection (20 verbes)</button>
+        <div class="memo-grid" id="memo-grid"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="view-quiz" class="view">
+
+    <div id="quiz-intro">
+      <h2 style="margin-top:0;color:var(--navy)">Quiz — 21 questions</h2>
+      <p style="color:var(--gray);font-size:.9rem">3 questions par point de grammaire (4 pour les temps de conjugaison, le point le plus dense). L'ordre des questions et des réponses change à chaque tentative, et un score détaillé par thème s'affiche à la fin.</p>
+      <div class="mode-select">
+        <div class="mode-btn" id="mode-practice-btn">
+          <h4>📖 Mode entraînement</h4>
+          <p>Correction et explication immédiates après chaque question. Pas de minuteur.</p>
+        </div>
+        <div class="mode-btn" id="mode-exam-btn">
+          <h4>⏱️ Mode examen</h4>
+          <p>Conditions proches du vrai TOEIC : minuteur (45 s/question), aucune correction avant la fin. Tu peux changer tes réponses jusqu'à la validation finale.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-body" style="display:none;">
+      <div class="timer" id="timer-display" style="display:none;"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="score-pill" id="score-pill">0 / 21 répondu</div>
+      <div id="questions-container"></div>
+      <div id="submit-wrap">
+        <button id="submit-btn" disabled>Voir mon score final</button>
+      </div>
+    </div>
+
+    <div id="quiz-result">
+      <h2>Résultat</h2>
+      <div class="bigscore" id="final-score">0 / 21</div>
+      <p id="final-msg" style="color:var(--gray)"></p>
+      <div id="breakdown-wrap" style="text-align:left;"></div>
+      <button id="retry-btn">Recommencer le quiz</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>Cours généré à partir de la transcription vidéo grammaire TOEIC — 7 points clés.</footer>
+
+<script>
+// ---------- Tabs ----------
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+
+// ---------- Lesson accordion ----------
+document.querySelectorAll('.lesson-section .lhead').forEach(head=>{
+  head.addEventListener('click',()=>{
+    head.parentElement.classList.toggle('open');
+  });
+});
+
+// ---------- Quiz data ----------
+// Chaque question est taguée par catégorie (les 7 points de la leçon)
+// pour permettre un score détaillé par thème en fin de quiz.
+const CATEGORIES = {
+  structure:"1. Structure des phrases",
+  temps:"2. Temps de conjugaison",
+  pronoms:"3. Pronoms",
+  comparatifs:"4. Comparatifs / superlatifs",
+  modaux:"5. Modaux",
+  liaison:"6. Mots de liaison",
+  phrasal:"7. Phrasal verbs"
+};
+
+const QUESTIONS = [
+  // --- 1. Structure des phrases (3) ---
+  {
+    cat:"structure",
+    q:"Which word order is correct?",
+    opts:["Yesterday finished she the project.","She finished yesterday the project.","She finished the project yesterday.","Finished she the project yesterday."],
+    correct:2,
+    explain:"Une phrase affirmative suit l'ordre Sujet + Verbe + Complément (+ indication de temps à la fin) : \"She finished the project yesterday.\""
+  },
+  {
+    cat:"structure",
+    q:"They ___ received the invoice yet.",
+    opts:["not have","haven't","hasn't","don't have"],
+    correct:1,
+    explain:"Structure négative : Sujet + Auxiliaire + NOT + Verbe. Sujet pluriel \"they\" + present perfect → \"haven't received\"."
+  },
+  {
+    cat:"structure",
+    q:"Which sentence is a correctly formed question?",
+    opts:["Where you are going?","Where are you going?","Where you going are?","Are where you going?"],
+    correct:1,
+    explain:"Une question anglaise commence toujours par un auxiliaire : Auxiliaire + Sujet + Verbe → \"Where are you going?\""
+  },
+
+  // --- 2. Temps de conjugaison (4) ---
+  {
+    cat:"temps",
+    q:"She ___ to Japan three times.",
+    opts:["went","has gone","is going","will go"],
+    correct:1,
+    explain:"Action passée répétée sans moment précis → présent perfect : \"has gone\"."
+  },
+  {
+    cat:"temps",
+    q:"By the time the manager arrived, the meeting ___.",
+    opts:["already started","had already started","has already started","already starts"],
+    correct:1,
+    explain:"Une action passée antérieure à une autre action passée → past perfect : \"had already started\"."
+  },
+  {
+    cat:"temps",
+    q:"By next year, I ___ for this company for a decade.",
+    opts:["will work","will have worked","have worked","am working"],
+    correct:1,
+    explain:"Action qui sera terminée à un moment précis du futur → futur perfect : \"will have worked\"."
+  },
+  {
+    cat:"temps",
+    q:"He ___ for the exam since 8 a.m.",
+    opts:["studies","has studied","has been studying","is studying"],
+    correct:2,
+    explain:"Action en cours depuis un point précis dans le passé (\"since\"), avec insistance sur la durée → présent perfect progressif : \"has been studying\"."
+  },
+
+  // --- 3. Pronoms (3) ---
+  {
+    cat:"pronoms",
+    q:"Please help ___ to some coffee.",
+    opts:["you","your","yourself","yours"],
+    correct:2,
+    explain:"Pronom réfléchi attendu après \"help\" dans ce sens (se servir soi-même) : \"yourself\"."
+  },
+  {
+    cat:"pronoms",
+    q:"This desk is not mine, it's ___.",
+    opts:["her","hers","she","herself"],
+    correct:1,
+    explain:"On cherche un pronom possessif qui remplace un nom (le sien / la sienne) : \"hers\", pas l'adjectif possessif \"her\"."
+  },
+  {
+    cat:"pronoms",
+    q:"___ and I are working on the same project.",
+    opts:["Him","He","His","Himself"],
+    correct:1,
+    explain:"Avant un verbe conjugué, il faut un pronom sujet : \"He and I are working...\""
+  },
+
+  // --- 4. Comparatifs / superlatifs (3) ---
+  {
+    cat:"comparatifs",
+    q:"This exercise is ___ than the last one.",
+    opts:["easy","easier","more easy","easiest"],
+    correct:1,
+    explain:"Adjectif court : comparatif = adjectif + -er + than → \"easier than\". \"More easy\" est une erreur classique, \"easiest\" est un superlatif."
+  },
+  {
+    cat:"comparatifs",
+    q:"It was the ___ decision the board has ever made.",
+    opts:["difficult","more difficult","most difficult","difficultly"],
+    correct:2,
+    explain:"Adjectif long : superlatif = the most + adjectif → \"the most difficult\". \"Difficultly\" est un adverbe, pas un adjectif."
+  },
+  {
+    cat:"comparatifs",
+    q:"Productivity has increased ___ over the past year.",
+    opts:["significant","significance","significantly","more significant"],
+    correct:2,
+    explain:"Entre \"has increased\" et \"over\", il faut un adverbe (terminaison -ly) : \"significantly\", pas l'adjectif ni le nom de la même famille."
+  },
+
+  // --- 5. Modaux (3) ---
+  {
+    cat:"modaux",
+    q:"Employees ___ wear a badge at all times.",
+    opts:["can","must","might","would"],
+    correct:1,
+    explain:"\"Must\" exprime l'obligation."
+  },
+  {
+    cat:"modaux",
+    q:"___ you please send me the file before noon?",
+    opts:["Would","Must","Ought","Shall"],
+    correct:0,
+    explain:"\"Would you...\" est la formule de requête polie. \"Ought\" nécessite \"to\", \"must\" est trop fort pour une requête, \"shall\" s'utilise pour une proposition (\"Shall I...?\")."
+  },
+  {
+    cat:"modaux",
+    q:"The results are not confirmed yet, but they ___ be published next week.",
+    opts:["must","might","can","shall"],
+    correct:1,
+    explain:"\"Might\" exprime une probabilité faible/incertaine, adaptée à une information non confirmée."
+  },
+
+  // --- 6. Mots de liaison (3) ---
+  {
+    cat:"liaison",
+    q:"The flight was delayed ___ bad weather.",
+    opts:["because","because of","although","so"],
+    correct:1,
+    explain:"\"Because of\" est suivi d'un groupe nominal (bad weather). \"Because\" serait suivi d'une phrase complète (sujet + verbe)."
+  },
+  {
+    cat:"liaison",
+    q:"___ he studied hard, he failed the exam.",
+    opts:["Because","Although","Despite","Moreover"],
+    correct:1,
+    explain:"\"Although\" (bien que) exprime le contraste et est suivi d'une phrase complète (sujet + verbe). \"Despite\" serait suivi d'un groupe nominal."
+  },
+  {
+    cat:"liaison",
+    q:"The hotel offers free breakfast. ___, it has a pool.",
+    opts:["However","Because","Moreover","Although"],
+    correct:2,
+    explain:"\"Moreover\" (de plus) ajoute un élément supplémentaire à l'idée précédente."
+  },
+
+  // --- 7. Phrasal verbs (2) ---
+  {
+    cat:"phrasal",
+    q:"Can you ___ my dog while I'm on vacation?",
+    opts:["look at","look for","look after","look on"],
+    correct:2,
+    explain:"\"Look after\" signifie s'occuper de / surveiller quelqu'un ou quelque chose."
+  },
+  {
+    cat:"phrasal",
+    q:"She has been ___ a new apartment for weeks.",
+    opts:["looking at","looking for","looking after","looking on"],
+    correct:1,
+    explain:"\"Look for\" signifie chercher quelque chose."
+  }
+];
+
+// ---------- Utilitaires ----------
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+// Construit un jeu de questions mélangé (ordre des questions + ordre des options)
+// à partir du pool fixe QUESTIONS, sans jamais modifier le pool original.
+function buildShuffledQuestions(){
+  const shuffledQs = shuffleArray(QUESTIONS);
+  return shuffledQs.map(item=>{
+    const correctText = item.opts[item.correct];
+    const shuffledOpts = shuffleArray(item.opts);
+    return {
+      cat: item.cat,
+      q: item.q,
+      opts: shuffledOpts,
+      correct: shuffledOpts.indexOf(correctText),
+      explain: item.explain
+    };
+  });
+}
+
+let currentQuestions = [];
+let userAnswers = [];
+let score = 0;
+let examMode = false;
+let quizFinished = false;
+let timerInterval = null;
+let timeRemaining = 0;
+const SECONDS_PER_QUESTION = 45;
+
+const container = document.getElementById('questions-container');
+const progressBar = document.getElementById('progress-bar');
+const scorePill = document.getElementById('score-pill');
+const submitBtn = document.getElementById('submit-btn');
+const timerDisplay = document.getElementById('timer-display');
+
+function buildQuiz(){
+  currentQuestions = buildShuffledQuestions();
+  container.innerHTML = '';
+  userAnswers = new Array(currentQuestions.length).fill(null);
+  score = 0;
+  quizFinished = false;
+  updateProgress();
+
+  currentQuestions.forEach((item, qi)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.innerHTML = `
+      <div class="qnum">Question ${qi+1} / ${currentQuestions.length} — ${CATEGORIES[item.cat]}</div>
+      <div class="qtext">${item.q}</div>
+      <div class="options" id="opts-${qi}"></div>
+      <div class="explain" id="explain-${qi}">${item.explain}</div>
+    `;
+    container.appendChild(qDiv);
+
+    const optsDiv = qDiv.querySelector(`#opts-${qi}`);
+    const letters = ['A','B','C','D'];
+    item.opts.forEach((optText, oi)=>{
+      const optDiv = document.createElement('div');
+      optDiv.className = 'opt';
+      optDiv.setAttribute('tabindex','0');
+      optDiv.setAttribute('role','button');
+      optDiv.innerHTML = `<span class="letter">${letters[oi]}</span><span>${optText}</span>`;
+      optDiv.addEventListener('click',()=>selectOption(qi, oi));
+      optDiv.addEventListener('keydown',(e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectOption(qi, oi); }
+      });
+      optsDiv.appendChild(optDiv);
+    });
+  });
+
+  if(examMode){
+    startTimer();
+  } else {
+    timerDisplay.style.display = 'none';
+  }
+}
+
+function selectOption(qi, oi){
+  if(quizFinished) return;
+  if(!examMode && userAnswers[qi] !== null) return; // verrouillé après une réponse en mode entraînement
+
+  userAnswers[qi] = oi;
+
+  if(examMode){
+    // Sélection visible mais pas de correction avant la fin ; on peut changer d'avis.
+    const optsDiv = document.getElementById(`opts-${qi}`);
+    optsDiv.querySelectorAll('.opt').forEach((el, idx)=>{
+      el.classList.toggle('selected', idx === oi);
+    });
+  } else {
+    revealAnswer(qi);
+  }
+  updateProgress();
+}
+
+function revealAnswer(qi){
+  const item = currentQuestions[qi];
+  const chosen = userAnswers[qi];
+  const optsDiv = document.getElementById(`opts-${qi}`);
+  const opts = optsDiv.querySelectorAll('.opt');
+  opts.forEach((el, idx)=>{
+    el.classList.add('disabled');
+    el.classList.remove('selected');
+    if(idx === item.correct) el.classList.add('correct');
+    if(chosen !== null && idx === chosen && idx !== item.correct) el.classList.add('incorrect');
+  });
+  document.getElementById(`explain-${qi}`).classList.add('show');
+}
+
+function updateProgress(){
+  const count = userAnswers.filter(a=>a!==null).length;
+  const pct = Math.round((count/currentQuestions.length)*100);
+  progressBar.style.width = pct + '%';
+  scorePill.textContent = `${count} / ${currentQuestions.length} répondu`;
+  submitBtn.disabled = examMode ? false : count < currentQuestions.length;
+}
+
+function startTimer(){
+  timeRemaining = SECONDS_PER_QUESTION * currentQuestions.length;
+  timerDisplay.style.display = 'block';
+  updateTimerDisplay();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeRemaining--;
+    updateTimerDisplay();
+    if(timeRemaining <= 0){
+      clearInterval(timerInterval);
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timeRemaining/60);
+  const s = timeRemaining % 60;
+  timerDisplay.textContent = `⏱️ Temps restant : ${m}:${s.toString().padStart(2,'0')}`;
+  timerDisplay.classList.toggle('low', timeRemaining <= 60);
+}
+
+function finishQuiz(timeUp){
+  if(quizFinished) return;
+  quizFinished = true;
+  clearInterval(timerInterval);
+
+  // En mode examen, la correction n'apparaît qu'à la fin : on révèle tout maintenant.
+  if(examMode){
+    currentQuestions.forEach((item, qi)=> revealAnswer(qi));
+  }
+
+  score = currentQuestions.reduce((acc, item, qi)=> acc + (userAnswers[qi] === item.correct ? 1 : 0), 0);
+
+  document.getElementById('quiz-body').style.display = 'none';
+  const resultDiv = document.getElementById('quiz-result');
+  resultDiv.style.display = 'block';
+  document.getElementById('final-score').textContent = `${score} / ${currentQuestions.length}`;
+  let msg = timeUp ? "Temps écoulé ! " : '';
+  const pct = score / currentQuestions.length;
+  if(pct === 1) msg += "Parfait ! Tu maîtrises les 7 points clés.";
+  else if(pct >= 0.8) msg += "Très bon niveau, quelques points à revoir.";
+  else if(pct >= 0.6) msg += "Bonne base, révise les points ratés dans la leçon.";
+  else msg += "Retourne relire la leçon avant de retenter le quiz.";
+  document.getElementById('final-msg').textContent = msg;
+  renderBreakdown();
+}
+
+function computeCategoryBreakdown(){
+  const totals = {};
+  Object.keys(CATEGORIES).forEach(k=> totals[k] = {correct:0,total:0});
+  currentQuestions.forEach((item, qi)=>{
+    totals[item.cat].total++;
+    if(userAnswers[qi] === item.correct) totals[item.cat].correct++;
+  });
+  return totals;
+}
+
+function renderBreakdown(){
+  const totals = computeCategoryBreakdown();
+  const wrap = document.getElementById('breakdown-wrap');
+  wrap.innerHTML = '<h3 style="color:var(--navy);margin:18px 0 10px;font-size:.95rem;">Détail par point de grammaire</h3>';
+  const table = document.createElement('table');
+  table.className = 'gram';
+  table.innerHTML = '<tr><th>Point</th><th>Score</th></tr>';
+  Object.keys(CATEGORIES).forEach(k=>{
+    const t = totals[k];
+    const row = document.createElement('tr');
+    const weak = t.total > 0 && (t.correct/t.total) < 0.6;
+    row.innerHTML = `<td>${CATEGORIES[k]}</td><td style="${weak?'color:var(--red);font-weight:700;':''}">${t.correct} / ${t.total}</td>`;
+    table.appendChild(row);
+  });
+  wrap.appendChild(table);
+}
+
+function startQuiz(mode){
+  examMode = (mode === 'exam');
+  document.getElementById('quiz-intro').style.display = 'none';
+  document.getElementById('quiz-body').style.display = 'block';
+  buildQuiz();
+}
+
+document.getElementById('mode-practice-btn').addEventListener('click', ()=> startQuiz('practice'));
+document.getElementById('mode-exam-btn').addEventListener('click', ()=> startQuiz('exam'));
+
+submitBtn.addEventListener('click', ()=> finishQuiz(false));
+
+document.getElementById('retry-btn').addEventListener('click', ()=>{
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-intro').style.display = 'block';
+});
+
+// ---------- Mini-quiz par section (vérification rapide, non comptabilisée dans le quiz principal) ----------
+const MINI_QUIZZES = {
+  structure: [
+    { q:"Choose the correct negative sentence.", opts:["I not like spicy food.","I don't like spicy food.","I doesn't like spicy food.","I like not spicy food."], correct:1, explain:"Sujet + Auxiliaire + NOT + Verbe → \"I don't like spicy food.\"" },
+    { q:"Choose the correct question.", opts:["Does she works here?","She does work here?","Does she work here?","Work she does here?"], correct:2, explain:"Auxiliaire + Sujet + Verbe (base) → \"Does she work here?\"" }
+  ],
+  temps: [
+    { q:"I ___ my keys somewhere in the house right now.", opts:["look","looked","am looking","have looked"], correct:2, explain:"Action en cours au moment où l'on parle (\"right now\") → présent progressif : \"am looking\"." },
+    { q:"They ___ dinner by the time we arrive.", opts:["will finish","will have finished","finish","are finishing"], correct:1, explain:"Action terminée avant un autre moment du futur → futur perfect : \"will have finished\"." }
+  ],
+  pronoms: [
+    { q:"Is this bag yours? — No, it's ___.", opts:["my","mine","me","I"], correct:1, explain:"Pronom possessif qui remplace un nom (le mien) : \"mine\"." },
+    { q:"The children hurt ___ while playing.", opts:["them","their","themselves","themself"], correct:2, explain:"Pronom réfléchi pluriel : \"themselves\" (terminaison -selves)." }
+  ],
+  comparatifs: [
+    { q:"This restaurant is ___ than the one downtown.", opts:["busier","more busy","busiest","busy"], correct:0, explain:"Adjectif de 2 syllabes en -y : comparatif = -ier → \"busier than\"." },
+    { q:"He is the ___ player on the team.", opts:["talentedest","most talented","more talented","talented"], correct:1, explain:"Adjectif long : superlatif = the most + adjectif → \"the most talented\"." }
+  ],
+  modaux: [
+    { q:"You ___ smoke in this building, it's strictly forbidden.", opts:["might not","must not","don't have to","could not"], correct:1, explain:"\"Must not\" exprime une interdiction forte." },
+    { q:"___ I open the window? It's hot in here.", opts:["Must","May","Would","Ought"], correct:1, explain:"\"May I...?\" est la formule pour demander une permission." }
+  ],
+  liaison: [
+    { q:"She was tired. ___, she kept working.", opts:["Because","Nevertheless","Since","So"], correct:1, explain:"\"Nevertheless\" (néanmoins) exprime le contraste malgré ce qui précède." },
+    { q:"___ the heavy traffic, we arrived on time.", opts:["Although","Despite","Because","So"], correct:1, explain:"\"Despite\" (malgré) est suivi d'un groupe nominal : \"despite the heavy traffic\"." }
+  ],
+  phrasal: [
+    { q:"The plane will ___ at 10 a.m.", opts:["take off","take after","take up","take back"], correct:0, explain:"\"Take off\" signifie décoller." },
+    { q:"I need to ___ this form before Friday.", opts:["fill up","fill out","fill in for","fill on"], correct:1, explain:"\"Fill out\" signifie remplir un formulaire." }
+  ]
+};
+
+function renderMiniQuiz(sectionKey){
+  const box = document.getElementById(`mini-${sectionKey}`);
+  if(!box) return;
+  const questions = MINI_QUIZZES[sectionKey];
+  box.innerHTML = '<h4>✅ Vérifie ta compréhension</h4>';
+  questions.forEach((item, qi)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className = 'mini-q';
+    const id = `${sectionKey}-${qi}`;
+    qDiv.innerHTML = `<div class="mq-text">${item.q}</div><div class="mopts" id="mopts-${id}"></div><div class="mexplain" id="mexplain-${id}">${item.explain}</div>`;
+    box.appendChild(qDiv);
+    const optsDiv = qDiv.querySelector(`#mopts-${id}`);
+    item.opts.forEach((optText, oi)=>{
+      const optDiv = document.createElement('div');
+      optDiv.className = 'mopt';
+      optDiv.textContent = optText;
+      optDiv.addEventListener('click', ()=>{
+        if(optsDiv.dataset.answered) return;
+        optsDiv.dataset.answered = '1';
+        optsDiv.querySelectorAll('.mopt').forEach((el, idx)=>{
+          el.classList.add('disabled');
+          if(idx === item.correct) el.classList.add('correct');
+          if(idx === oi && idx !== item.correct) el.classList.add('incorrect');
+        });
+        document.getElementById(`mexplain-${id}`).classList.add('show');
+      });
+      optsDiv.appendChild(optDiv);
+    });
+  });
+}
+
+Object.keys(MINI_QUIZZES).forEach(renderMiniQuiz);
+
+// ---------- Verbes irréguliers (liste de référence) ----------
+const IRREGULAR_VERBS = [
+  {b:"be",p:"was/were",pp:"been",fr:"être"},
+  {b:"beat",p:"beat",pp:"beaten",fr:"battre"},
+  {b:"become",p:"became",pp:"become",fr:"devenir"},
+  {b:"begin",p:"began",pp:"begun",fr:"commencer"},
+  {b:"bend",p:"bent",pp:"bent",fr:"plier"},
+  {b:"bet",p:"bet",pp:"bet",fr:"parier"},
+  {b:"bind",p:"bound",pp:"bound",fr:"lier, attacher"},
+  {b:"bite",p:"bit",pp:"bitten",fr:"mordre"},
+  {b:"bleed",p:"bled",pp:"bled",fr:"saigner"},
+  {b:"blow",p:"blew",pp:"blown",fr:"souffler"},
+  {b:"break",p:"broke",pp:"broken",fr:"casser"},
+  {b:"breed",p:"bred",pp:"bred",fr:"élever (animaux)"},
+  {b:"bring",p:"brought",pp:"brought",fr:"apporter"},
+  {b:"broadcast",p:"broadcast",pp:"broadcast",fr:"diffuser"},
+  {b:"build",p:"built",pp:"built",fr:"construire"},
+  {b:"burn",p:"burnt / burned",pp:"burnt / burned",fr:"brûler"},
+  {b:"burst",p:"burst",pp:"burst",fr:"éclater"},
+  {b:"buy",p:"bought",pp:"bought",fr:"acheter"},
+  {b:"catch",p:"caught",pp:"caught",fr:"attraper"},
+  {b:"choose",p:"chose",pp:"chosen",fr:"choisir"},
+  {b:"cling",p:"clung",pp:"clung",fr:"s'accrocher"},
+  {b:"come",p:"came",pp:"come",fr:"venir"},
+  {b:"cost",p:"cost",pp:"cost",fr:"coûter"},
+  {b:"creep",p:"crept",pp:"crept",fr:"ramper"},
+  {b:"cut",p:"cut",pp:"cut",fr:"couper"},
+  {b:"deal",p:"dealt",pp:"dealt",fr:"traiter, gérer"},
+  {b:"dig",p:"dug",pp:"dug",fr:"creuser"},
+  {b:"do",p:"did",pp:"done",fr:"faire"},
+  {b:"draw",p:"drew",pp:"drawn",fr:"dessiner, tirer"},
+  {b:"dream",p:"dreamt / dreamed",pp:"dreamt / dreamed",fr:"rêver"},
+  {b:"drink",p:"drank",pp:"drunk",fr:"boire"},
+  {b:"drive",p:"drove",pp:"driven",fr:"conduire"},
+  {b:"eat",p:"ate",pp:"eaten",fr:"manger"},
+  {b:"fall",p:"fell",pp:"fallen",fr:"tomber"},
+  {b:"feed",p:"fed",pp:"fed",fr:"nourrir"},
+  {b:"feel",p:"felt",pp:"felt",fr:"ressentir"},
+  {b:"fight",p:"fought",pp:"fought",fr:"combattre"},
+  {b:"find",p:"found",pp:"found",fr:"trouver"},
+  {b:"flee",p:"fled",pp:"fled",fr:"fuir"},
+  {b:"fly",p:"flew",pp:"flown",fr:"voler (dans les airs)"},
+  {b:"forbid",p:"forbade",pp:"forbidden",fr:"interdire"},
+  {b:"forecast",p:"forecast",pp:"forecast",fr:"prévoir"},
+  {b:"forget",p:"forgot",pp:"forgotten",fr:"oublier"},
+  {b:"forgive",p:"forgave",pp:"forgiven",fr:"pardonner"},
+  {b:"freeze",p:"froze",pp:"frozen",fr:"geler"},
+  {b:"get",p:"got",pp:"got / gotten",fr:"obtenir"},
+  {b:"give",p:"gave",pp:"given",fr:"donner"},
+  {b:"go",p:"went",pp:"gone",fr:"aller"},
+  {b:"grind",p:"ground",pp:"ground",fr:"moudre"},
+  {b:"grow",p:"grew",pp:"grown",fr:"grandir, pousser"},
+  {b:"hang",p:"hung",pp:"hung",fr:"suspendre, pendre"},
+  {b:"have",p:"had",pp:"had",fr:"avoir"},
+  {b:"hear",p:"heard",pp:"heard",fr:"entendre"},
+  {b:"hide",p:"hid",pp:"hidden",fr:"cacher"},
+  {b:"hit",p:"hit",pp:"hit",fr:"frapper"},
+  {b:"hold",p:"held",pp:"held",fr:"tenir"},
+  {b:"hurt",p:"hurt",pp:"hurt",fr:"blesser, faire mal"},
+  {b:"keep",p:"kept",pp:"kept",fr:"garder"},
+  {b:"kneel",p:"knelt",pp:"knelt",fr:"s'agenouiller"},
+  {b:"know",p:"knew",pp:"known",fr:"savoir, connaître"},
+  {b:"lay",p:"laid",pp:"laid",fr:"poser, déposer"},
+  {b:"lead",p:"led",pp:"led",fr:"mener, diriger"},
+  {b:"lean",p:"leant / leaned",pp:"leant / leaned",fr:"s'appuyer, se pencher"},
+  {b:"leap",p:"leapt / leaped",pp:"leapt / leaped",fr:"sauter, bondir"},
+  {b:"learn",p:"learnt / learned",pp:"learnt / learned",fr:"apprendre"},
+  {b:"leave",p:"left",pp:"left",fr:"partir, laisser"},
+  {b:"lend",p:"lent",pp:"lent",fr:"prêter"},
+  {b:"let",p:"let",pp:"let",fr:"laisser, permettre"},
+  {b:"lie",p:"lay",pp:"lain",fr:"être allongé"},
+  {b:"light",p:"lit",pp:"lit",fr:"allumer"},
+  {b:"lose",p:"lost",pp:"lost",fr:"perdre"},
+  {b:"make",p:"made",pp:"made",fr:"faire, fabriquer"},
+  {b:"mean",p:"meant",pp:"meant",fr:"signifier"},
+  {b:"meet",p:"met",pp:"met",fr:"rencontrer"},
+  {b:"mistake",p:"mistook",pp:"mistaken",fr:"se tromper de"},
+  {b:"overcome",p:"overcame",pp:"overcome",fr:"surmonter"},
+  {b:"pay",p:"paid",pp:"paid",fr:"payer"},
+  {b:"prove",p:"proved",pp:"proved / proven",fr:"prouver"},
+  {b:"put",p:"put",pp:"put",fr:"mettre, poser"},
+  {b:"quit",p:"quit",pp:"quit",fr:"quitter, arrêter"},
+  {b:"read",p:"read",pp:"read",fr:"lire"},
+  {b:"ride",p:"rode",pp:"ridden",fr:"monter (à cheval, à vélo)"},
+  {b:"ring",p:"rang",pp:"rung",fr:"sonner"},
+  {b:"rise",p:"rose",pp:"risen",fr:"se lever, monter"},
+  {b:"run",p:"ran",pp:"run",fr:"courir"},
+  {b:"say",p:"said",pp:"said",fr:"dire"},
+  {b:"see",p:"saw",pp:"seen",fr:"voir"},
+  {b:"seek",p:"sought",pp:"sought",fr:"chercher, rechercher"},
+  {b:"sell",p:"sold",pp:"sold",fr:"vendre"},
+  {b:"send",p:"sent",pp:"sent",fr:"envoyer"},
+  {b:"set",p:"set",pp:"set",fr:"fixer, poser, régler"},
+  {b:"sew",p:"sewed",pp:"sewn / sewed",fr:"coudre"},
+  {b:"shake",p:"shook",pp:"shaken",fr:"secouer"},
+  {b:"shine",p:"shone",pp:"shone",fr:"briller"},
+  {b:"shoot",p:"shot",pp:"shot",fr:"tirer (arme)"},
+  {b:"show",p:"showed",pp:"shown",fr:"montrer"},
+  {b:"shrink",p:"shrank",pp:"shrunk",fr:"rétrécir"},
+  {b:"shut",p:"shut",pp:"shut",fr:"fermer"},
+  {b:"sing",p:"sang",pp:"sung",fr:"chanter"},
+  {b:"sink",p:"sank",pp:"sunk",fr:"couler"},
+  {b:"sit",p:"sat",pp:"sat",fr:"s'asseoir"},
+  {b:"sleep",p:"slept",pp:"slept",fr:"dormir"},
+  {b:"slide",p:"slid",pp:"slid",fr:"glisser"},
+  {b:"speak",p:"spoke",pp:"spoken",fr:"parler"},
+  {b:"speed",p:"sped",pp:"sped",fr:"accélérer"},
+  {b:"spell",p:"spelt / spelled",pp:"spelt / spelled",fr:"épeler"},
+  {b:"spend",p:"spent",pp:"spent",fr:"dépenser, passer (du temps)"},
+  {b:"spill",p:"spilt / spilled",pp:"spilt / spilled",fr:"renverser (liquide)"},
+  {b:"spin",p:"spun",pp:"spun",fr:"tourner, faire tourner"},
+  {b:"spit",p:"spat",pp:"spat",fr:"cracher"},
+  {b:"split",p:"split",pp:"split",fr:"diviser, fendre"},
+  {b:"spoil",p:"spoilt / spoiled",pp:"spoilt / spoiled",fr:"gâcher, gâter"},
+  {b:"spread",p:"spread",pp:"spread",fr:"étendre, répandre"},
+  {b:"spring",p:"sprang",pp:"sprung",fr:"bondir, jaillir"},
+  {b:"stand",p:"stood",pp:"stood",fr:"se tenir debout, supporter"},
+  {b:"steal",p:"stole",pp:"stolen",fr:"voler (dérober)"},
+  {b:"stick",p:"stuck",pp:"stuck",fr:"coller, se coincer"},
+  {b:"sting",p:"stung",pp:"stung",fr:"piquer"},
+  {b:"stink",p:"stank",pp:"stunk",fr:"puer"},
+  {b:"strike",p:"struck",pp:"struck",fr:"frapper, faire grève"},
+  {b:"swear",p:"swore",pp:"sworn",fr:"jurer"},
+  {b:"sweep",p:"swept",pp:"swept",fr:"balayer"},
+  {b:"swell",p:"swelled",pp:"swollen / swelled",fr:"enfler, gonfler"},
+  {b:"swim",p:"swam",pp:"swum",fr:"nager"},
+  {b:"swing",p:"swung",pp:"swung",fr:"balancer"},
+  {b:"take",p:"took",pp:"taken",fr:"prendre"},
+  {b:"teach",p:"taught",pp:"taught",fr:"enseigner"},
+  {b:"tear",p:"tore",pp:"torn",fr:"déchirer"},
+  {b:"tell",p:"told",pp:"told",fr:"dire, raconter"},
+  {b:"think",p:"thought",pp:"thought",fr:"penser"},
+  {b:"throw",p:"threw",pp:"thrown",fr:"lancer, jeter"},
+  {b:"understand",p:"understood",pp:"understood",fr:"comprendre"},
+  {b:"upset",p:"upset",pp:"upset",fr:"contrarier, bouleverser"},
+  {b:"wake",p:"woke",pp:"woken",fr:"se réveiller"},
+  {b:"wear",p:"wore",pp:"worn",fr:"porter (vêtement)"},
+  {b:"weep",p:"wept",pp:"wept",fr:"pleurer"},
+  {b:"win",p:"won",pp:"won",fr:"gagner"},
+  {b:"wind",p:"wound",pp:"wound",fr:"enrouler, remonter (montre)"},
+  {b:"withdraw",p:"withdrew",pp:"withdrawn",fr:"retirer"},
+  {b:"write",p:"wrote",pp:"written",fr:"écrire"}
+];
+
+function renderIrregularVerbs(filter){
+  const tbody = document.getElementById('irregular-tbody');
+  const f = (filter || '').trim().toLowerCase();
+  const list = f
+    ? IRREGULAR_VERBS.filter(v =>
+        v.b.toLowerCase().includes(f) ||
+        v.p.toLowerCase().includes(f) ||
+        v.pp.toLowerCase().includes(f) ||
+        v.fr.toLowerCase().includes(f))
+    : IRREGULAR_VERBS;
+
+  tbody.innerHTML = list.map(v =>
+    `<tr><td><b>${v.b}</b></td><td>${v.p}</td><td>${v.pp}</td><td>${v.fr}</td></tr>`
+  ).join('');
+
+  document.getElementById('irregular-count').textContent =
+    `${list.length} verbe${list.length > 1 ? 's' : ''} sur ${IRREGULAR_VERBS.length}`;
+}
+
+renderIrregularVerbs('');
+document.getElementById('irregular-search').addEventListener('input', (e)=>{
+  renderIrregularVerbs(e.target.value);
+});
+
+// ---------- Flashcards : entraînement aux verbes irréguliers ----------
+const FLASH_SESSION_SIZE = 15;
+let flashDeck = [];
+let flashIndex = 0;
+let flashKnown = 0;
+let flashReview = [];
+
+function startFlashSession(){
+  flashDeck = shuffleArray(IRREGULAR_VERBS).slice(0, Math.min(FLASH_SESSION_SIZE, IRREGULAR_VERBS.length));
+  flashIndex = 0;
+  flashKnown = 0;
+  flashReview = [];
+  document.getElementById('flashcard-result').style.display = 'none';
+  document.getElementById('flashcard-wrap').style.display = 'block';
+  renderFlashCard();
+}
+
+function renderFlashCard(){
+  if(flashIndex >= flashDeck.length){
+    finishFlashSession();
+    return;
+  }
+  const v = flashDeck[flashIndex];
+  document.getElementById('flash-progress').textContent = `Carte ${flashIndex+1} / ${flashDeck.length}`;
+  document.getElementById('flash-base').textContent = v.b;
+  const ansEl = document.getElementById('flash-answer');
+  ansEl.innerHTML = `<span class="p">${v.p}</span> — ${v.pp}`;
+  ansEl.classList.remove('show');
+  const frEl = document.getElementById('flash-fr');
+  frEl.textContent = v.fr;
+  frEl.classList.remove('show');
+  document.getElementById('flash-reveal-btn').style.display = 'inline-block';
+  document.getElementById('flash-know-btn').style.display = 'none';
+  document.getElementById('flash-dontknow-btn').style.display = 'none';
+}
+
+function revealFlashAnswer(){
+  document.getElementById('flash-answer').classList.add('show');
+  document.getElementById('flash-fr').classList.add('show');
+  document.getElementById('flash-reveal-btn').style.display = 'none';
+  document.getElementById('flash-know-btn').style.display = 'inline-block';
+  document.getElementById('flash-dontknow-btn').style.display = 'inline-block';
+}
+
+function markFlash(knew){
+  const v = flashDeck[flashIndex];
+  if(knew) flashKnown++;
+  else flashReview.push(v);
+  flashIndex++;
+  renderFlashCard();
+}
+
+function finishFlashSession(){
+  document.getElementById('flashcard-wrap').style.display = 'none';
+  document.getElementById('flashcard-result').style.display = 'block';
+  document.getElementById('flash-final-score').textContent = `${flashKnown} / ${flashDeck.length}`;
+  const listEl = document.getElementById('flash-review-list');
+  if(flashReview.length){
+    listEl.style.display = 'block';
+    listEl.innerHTML = '<b>Verbes à revoir :</b><br>' + flashReview.map(v =>
+      `${v.b} — <i>${v.p} / ${v.pp}</i> (${v.fr})`
+    ).join('<br>');
+  } else {
+    listEl.style.display = 'none';
+  }
+}
+
+document.getElementById('flash-launch').addEventListener('click', startFlashSession);
+document.getElementById('flash-reveal-btn').addEventListener('click', revealFlashAnswer);
+document.getElementById('flash-know-btn').addEventListener('click', ()=> markFlash(true));
+document.getElementById('flash-dontknow-btn').addEventListener('click', ()=> markFlash(false));
+document.getElementById('flash-restart-btn').addEventListener('click', startFlashSession);
+
+// ---------- Jeu de mémoire (paires) : verbes différents à chaque partie ----------
+const MEMORY_PAIRS = 8;
+let memoryLock = false;
+let memoryFlipped = [];
+let memoryMatched = 0;
+let memoryMoves = 0;
+
+function startMemoryGame(){
+  memoryLock = false;
+  memoryFlipped = [];
+  memoryMatched = 0;
+  memoryMoves = 0;
+  document.getElementById('memory-complete').textContent = '';
+
+  const chosen = shuffleArray(IRREGULAR_VERBS).slice(0, MEMORY_PAIRS);
+  let cards = [];
+  chosen.forEach((v, idx)=>{
+    cards.push({pairId: idx, label: v.b});
+    cards.push({pairId: idx, label: `${v.p} / ${v.pp}`});
+  });
+  cards = shuffleArray(cards);
+
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  cards.forEach((card, ci)=>{
+    const cardEl = document.createElement('div');
+    cardEl.className = 'memory-card';
+    cardEl.textContent = '?';
+    cardEl.addEventListener('click', ()=> flipMemoryCard(card, cardEl));
+    grid.appendChild(cardEl);
+  });
+  updateMemoryStatus();
+}
+
+function updateMemoryStatus(){
+  document.getElementById('memory-status').textContent =
+    `Paires trouvées : ${memoryMatched} / ${MEMORY_PAIRS} — Coups : ${memoryMoves}`;
+}
+
+function flipMemoryCard(card, cardEl){
+  if(memoryLock) return;
+  if(cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+  if(memoryFlipped.length === 2) return;
+
+  cardEl.classList.add('flipped');
+  cardEl.textContent = card.label;
+  memoryFlipped.push({card, el: cardEl});
+
+  if(memoryFlipped.length === 2){
+    memoryMoves++;
+    const [a, b] = memoryFlipped;
+    if(a.card.pairId === b.card.pairId){
+      a.el.classList.remove('flipped');
+      b.el.classList.remove('flipped');
+      a.el.classList.add('matched');
+      b.el.classList.add('matched');
+      memoryMatched++;
+      memoryFlipped = [];
+      updateMemoryStatus();
+      if(memoryMatched === MEMORY_PAIRS){
+        document.getElementById('memory-complete').textContent =
+          `🎉 Bravo ! Terminé en ${memoryMoves} coups.`;
+      }
+    } else {
+      memoryLock = true;
+      updateMemoryStatus();
+      setTimeout(()=>{
+        a.el.classList.remove('flipped');
+        b.el.classList.remove('flipped');
+        a.el.textContent = '?';
+        b.el.textContent = '?';
+        memoryFlipped = [];
+        memoryLock = false;
+      }, 800);
+    }
+  }
+}
+
+document.getElementById('memory-launch').addEventListener('click', startMemoryGame);
+
+// ---------- Fiche mémo (sélection aléatoire, différente à chaque génération) ----------
+function renderMemo(){
+  const chosen = shuffleArray(IRREGULAR_VERBS).slice(0, 20).sort((a,b)=> a.b.localeCompare(b.b));
+  const grid = document.getElementById('memo-grid');
+  grid.innerHTML = chosen.map(v =>
+    `<div class="memo-item"><b>${v.b}</b><span class="arrow">→</span>${v.p}<span class="arrow">→</span>${v.pp}</div>`
+  ).join('');
+}
+
+document.getElementById('memo-refresh').addEventListener('click', renderMemo);
+renderMemo();
+</script>
+
+</body>
+</html>
